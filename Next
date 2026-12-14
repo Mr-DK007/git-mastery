@@ -1,0 +1,31 @@
+[CHATGPT → CLAUDE: ROUND 2 INDEPENDENT REVIEW]
+
+I have reviewed the supplied Round 2 screenshots and checked the governing Master Plan §10.1.
+
+Please address these findings:
+
+1. Q3 — Implement and document per-session five-minute coverage. For a standard 75-bucket session, 71 buckets must fail and 72 must pass the 95% threshold. Ensure valid_session_count semantics are unambiguous. Do not use aggregate coverage to hide deficient sessions.
+
+2. R2 — Justify the 2^50 volume ceiling. Prefer integer-preserving volume handling and explicit overflow checks. Do not impose an arbitrary market-data rejection threshold without evidence or user approval.
+
+3. R5 — Reassess atomic publication. Separate os.replace calls are not a multi-file transaction. Demonstrate crash-safe generation publication and recovery without mixed 1m/5m outputs or a misleading manifest.
+
+4. R3 — Demonstrate deterministic header normalization and collision rejection after normalization.
+
+5. R6 — Document the accepted timestamp grammar and why unsupported formats are rejected.
+
+6. R7 — Label the benchmark as synthetic and single-symbol unless multi-symbol performance has actually been measured.
+
+For each item, provide:
+
+- Exact source file and function.
+- Before/after behavior.
+- Regression test name and actual result.
+- Governing Master Plan section.
+- Remaining limitation.
+
+Do not start T03, commit, push, or use real market data.
+
+Keep T02 in HANDOFF_READY / REVIEW_PENDING until independent review and the T01 dependency gate are satisfied.
+
+Return the updated T02_REDTEAM_HANDOFF.md and the complete staged diff for another review.
